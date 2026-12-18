@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -7,7 +7,8 @@ name = "variable_generators"
 version = "0.1"
 description = "Bulk definition of explanatory variables for UrbanSim"
 readme = "README.md"
-license = { file = "LICENSE.txt" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
 requires-python = ">=3.10"
 authors = [
     { name = "UrbanSim Inc.", email = "info@urbansim.com" },
@@ -17,30 +18,18 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "numpy>=1.1",
-    "pandas>=2.0,<3.0",
-    "orca @ git+https://github.com/stefancoe/orca.git",
-    "urbansim @ git+https://github.com/stefancoe/urbansim.git@transition_updates",
+    "numpy",
+    "pandas",
+    "orca>=1.9",
+    "urbansim>=3.3",
 ]
 
 [project.optional-dependencies]
-pandana = ["pandana>=0.1"]
+pandana = ["pandana>=0.8"]
 
 [project.urls]
 Homepage = "https://github.com/udst/variable_generators"
-
-[tool.hatch.metadata]
-allow-direct-references = true
-
-[tool.hatch.build.targets.wheel]
-packages = ["variable_generators"]
-
-[tool.hatch.build.targets.sdist]
-include = [
-    "variable_generators",
-    "CHANGELOG.md",
-    "LICENSE.txt",
-    "README.md",
-]
